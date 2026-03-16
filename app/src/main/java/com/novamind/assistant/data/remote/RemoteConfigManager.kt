@@ -31,10 +31,29 @@ class RemoteConfigManager @Inject constructor(
         }
     }
 
-    /** Returns the AI model name from Remote Config, falling back to the user's DataStore setting. */
+    /**
+     * Returns a list of available AI models from Remote Config.
+     * Default list includes stable and preview models for 2024-2025.
+     */
+    fun availableModels(): List<String> {
+        val rcValue = remoteConfig.getString("ai_available_models")
+        return rcValue.ifBlank {
+            "gemini-2.0-flash,gemini-1.5-flash,gemini-1.5-pro,gemini-2.5-flash-preview,gemini-3.1-pro-preview"
+        }.split(",").map { it.trim() }
+    }
+
+    /**
+     * Returns the AI model name.
+     * Priority: SettingsManager (user pref) → Remote Config server value → hard-coded fallback.
+     */
     suspend fun modelName(): String {
-        val rcValue = remoteConfig.getString("ai_model_name")
-        return rcValue.ifBlank { settingsManager.modelName.first() }
+        val userPref = settingsManager.modelName.first()
+        // If user hasn't explicitly picked a model yet (is empty or default), use Remote Config
+        if (userPref.isBlank() || userPref == "gemini-2.0-flash") {
+            val rcValue = remoteConfig.getString("ai_model_name")
+            if (rcValue.isNotBlank()) return rcValue
+        }
+        return userPref.ifBlank { "gemini-2.0-flash" }
     }
 
     /** Returns max output tokens from Remote Config, falling back to the user's DataStore setting. */

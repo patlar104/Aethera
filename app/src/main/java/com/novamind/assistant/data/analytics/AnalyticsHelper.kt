@@ -17,9 +17,10 @@ class AnalyticsHelper @Inject constructor(
     private val analytics: FirebaseAnalytics
 ) {
     /** Logged when the user sends a message to the AI. */
-    fun logMessageSent(conversationId: Long) {
+    fun logMessageSent(conversationId: Long, modelName: String) {
         analytics.logEvent("ai_message_sent") {
             param("conversation_id", conversationId)
+            param("model_name", modelName)
         }
     }
 
@@ -28,11 +29,22 @@ class AnalyticsHelper @Inject constructor(
      * @param charCount Total characters in the response.
      * @param groundingUsed Whether Google Search grounding sources were returned.
      */
-    fun logResponseReceived(conversationId: Long, charCount: Int, groundingUsed: Boolean) {
+    fun logResponseReceived(
+        conversationId: Long,
+        modelName: String,
+        charCount: Int,
+        groundingUsed: Boolean,
+        promptTokens: Int = 0,
+        candidatesTokens: Int = 0
+    ) {
         analytics.logEvent("ai_response_received") {
             param("conversation_id", conversationId)
+            param("model_name", modelName)
             param("char_count", charCount.toLong())
             param("grounding_used", if (groundingUsed) 1L else 0L)
+            param("prompt_tokens", promptTokens.toLong())
+            param("candidates_tokens", candidatesTokens.toLong())
+            param("total_tokens", (promptTokens + candidatesTokens).toLong())
         }
     }
 

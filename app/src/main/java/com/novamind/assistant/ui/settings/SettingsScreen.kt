@@ -26,14 +26,10 @@ fun SettingsScreen(
     val modelName by viewModel.modelName.collectAsState()
     val maxTokens by viewModel.maxTokens.collectAsState()
     val userName by viewModel.userName.collectAsState()
+    val models by viewModel.availableModels.collectAsState()
 
     var showPassword by remember { mutableStateOf(false) }
     var showModelMenu by remember { mutableStateOf(false) }
-
-    val models = listOf(
-        "gemini-2.0-flash", "gemini-2.5-flash", "gemini-2.5-pro", 
-        "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-pro-preview"
-    )
 
     Scaffold(
         topBar = {
@@ -141,9 +137,10 @@ fun SettingsScreen(
                             DropdownMenuItem(
                                 text = { 
                                     Text(
-                                        text = when(model) {
-                                            "gemini-3-flash-preview" -> "$model (Experimental)"
-                                            "gemini-3.1-pro-preview" -> "$model (Experimental)"
+                                        text = when {
+                                            model.contains("preview") -> "$model (Experimental)"
+                                            model.contains("flash") -> "$model (Fast)"
+                                            model.contains("pro") -> "$model (Smart)"
                                             else -> model
                                         }
                                     ) 

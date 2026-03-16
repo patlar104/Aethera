@@ -5,6 +5,11 @@
         <key>ai_model_name</key>
         <value>gemini-2.0-flash</value>
     </entry>
+    <!-- Available models for the settings dropdown -->
+    <entry>
+        <key>ai_available_models</key>
+        <value>gemini-2.0-flash,gemini-1.5-flash,gemini-1.5-pro,gemini-2.5-flash-preview,gemini-3.1-pro-preview</value>
+    </entry>
     <!-- Max output tokens -->
     <entry>
         <key>ai_max_tokens</key>

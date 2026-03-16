@@ -72,7 +72,7 @@ class ChatRepositoryImpl @Inject constructor(
         )
 
         // 4. Log that the user sent a message
-        analyticsHelper.logMessageSent(conversationId)
+        analyticsHelper.logMessageSent(conversationId, modelName)
 
         // 5. Reset grounding result for this new request
         _groundingResult.value = GroundingResult()
@@ -106,6 +106,8 @@ class ChatRepositoryImpl @Inject constructor(
         var lastGroundingQueries: List<String> = emptyList()
         var lastGroundingChunks: List<String> = emptyList()
         var lastSearchEntryPointHtml: String? = null
+        var promptTokens = 0
+        var candidatesTokens = 0
 
         try {
             generativeModel.generateContentStream(history).collect { chunk ->
@@ -114,39 +116,48 @@ class ChatRepositoryImpl @Inject constructor(
                 emit(fullResponse.toString())
 
                 // Capture grounding metadata — only non-null in the final chunk
-                chunk.candidates.firstOrNull()?.groundingMetadata?.let { meta ->
-                    meta.webSearchQueries?.let { lastGroundingQueries = it }
-                    meta.groundingChunks
-                        ?.mapNotNull { gc ->
-                            val title = gc.web?.title ?: return@mapNotNull null
-                            val uri = gc.web?.uri ?: return@mapNotNull null
-                            "$title|||$uri"
+                chunk.candidates.firstOrNull()?.let { cand ->
+                    cand.groundingMetadata?.let { meta ->
+                        meta.webSearchQueries?.let { lastGroundingQueries = it }
+                        meta.groundingChunks
+                            ?.mapNotNull { gc ->
+                                val title = gc.web?.title ?: return@mapNotNull null
+                                val uri = gc.web?.uri ?: return@mapNotNull null
+                                "$title|||$uri"
+                            }
+                            ?.let { lastGroundingChunks = it }
+                        meta.searchEntryPoint?.renderedContent?.let {
+                            lastSearchEntryPointHtml = it
                         }
-                        ?.let { lastGroundingChunks = it }
-                    meta.searchEntryPoint?.renderedContent?.let {
-                        lastSearchEntryPointHtml = it
                     }
                 }
 
                 // Incrementally save/update AI message in DB
-                if (aiMessageId == null) {
-                    aiMessageId = messageDao.insertMessage(
-                        Message(
-                            conversationId = conversationId,
-                            role = MessageRole.AI,
-                            content = fullResponse.toString()
+                // Only write to DB for significant chunks to reduce I/O
+                if (aiMessageId == null || fullResponse.length % 10 == 0 || chunkText.contains("\n")) {
+                    if (aiMessageId == null) {
+                        aiMessageId = messageDao.insertMessage(
+                            Message(
+                                conversationId = conversationId,
+                                role = MessageRole.AI,
+                                content = fullResponse.toString()
+                            )
                         )
-                    )
-                } else {
-                    messageDao.insertMessage(
-                        Message(
-                            id = aiMessageId!!,
-                            conversationId = conversationId,
-                            role = MessageRole.AI,
-                            content = fullResponse.toString()
-                        )
-                    )
+                    } else {
+                        messageDao.updateMessageContent(aiMessageId!!, fullResponse.toString())
+                    }
                 }
+
+                // Capture token counts if present in usage metadata
+                chunk.usageMetadata?.let { usage ->
+                    promptTokens = usage.promptTokenCount ?: 0
+                    candidatesTokens = usage.candidatesTokenCount ?: 0
+                }
+            }
+
+            // Final update to DB to ensure last chunk is saved
+            aiMessageId?.let { id: Long ->
+                messageDao.updateMessageContent(id, fullResponse.toString())
             }
 
             // 9. Publish grounding result after streaming completes
@@ -156,11 +167,14 @@ class ChatRepositoryImpl @Inject constructor(
                 searchEntryPointHtml = lastSearchEntryPointHtml
             )
 
-            // 10. Log successful response
+            // 10. Log successful response with model and token details
             analyticsHelper.logResponseReceived(
                 conversationId = conversationId,
+                modelName = modelName,
                 charCount = fullResponse.length,
-                groundingUsed = lastGroundingChunks.isNotEmpty()
+                groundingUsed = lastGroundingChunks.isNotEmpty(),
+                promptTokens = promptTokens,
+                candidatesTokens = candidatesTokens
             )
         } catch (e: Exception) {
             // Log the error before re-throwing so ChatViewModel can display the snackbar

@@ -2,17 +2,21 @@ package com.novamind.assistant.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.novamind.assistant.data.remote.RemoteConfigManager
 import com.novamind.assistant.settings.SettingsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val settingsManager: SettingsManager
+    private val settingsManager: SettingsManager,
+    private val remoteConfigManager: RemoteConfigManager
 ) : ViewModel() {
 
     val apiKey: StateFlow<String?> = settingsManager.apiKey
@@ -26,6 +30,13 @@ class SettingsViewModel @Inject constructor(
 
     val userName: StateFlow<String> = settingsManager.userName
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+    private val _availableModels = MutableStateFlow<List<String>>(emptyList())
+    val availableModels: StateFlow<List<String>> = _availableModels.asStateFlow()
+
+    init {
+        _availableModels.value = remoteConfigManager.availableModels()
+    }
 
     fun saveApiKey(key: String) {
         viewModelScope.launch {
