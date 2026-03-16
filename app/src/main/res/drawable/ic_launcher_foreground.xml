@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Main Node Structure -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34c-11,0 -20,9 -20,20s9,20 20,20 20,-9 20,-20S65,34 54,34z M54,70c-8.8,0 -16,-7.2 -16,-16s7.2,-16 16,-16 16,7.2 16,16S62.8,70 54,70z" />
+    <!-- Inner Gemini-inspired Sparkle/Pulse -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,44l2,8l8,2l-8,2l-2,8l-2,-8l-8,-2l8,-2z" />
+    <!-- Connectivity Nodes (Replaced Circles with Paths) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,51c1.65,0 3,1.35 3,3s-1.35,3 -3,3s-3,-1.35 -3,-3S32.35,51 34,51z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74,51c1.65,0 3,1.35 3,3s-1.35,3 -3,3s-3,-1.35 -3,-3S72.35,51 74,51z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,31c1.65,0 3,1.35 3,3s-1.35,3 -3,3s-3,-1.35 -3,-3S52.35,31 54,31z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,71c1.65,0 3,1.35 3,3s-1.35,3 -3,3s-3,-1.35 -3,-3S52.35,71 54,71z" />
+</vector>

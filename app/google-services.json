@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "610381976097",
+    "project_id": "novamind-assistant",
+    "storage_bucket": "novamind-assistant.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610381976097:android:227da5ce845b871a4c0960",
+        "android_client_info": {
+          "package_name": "com.novamind.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJPEHR8FXFPrD13hBjv2vEzKjJa7DHtbg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+    <!-- AI model — override in Firebase Console without a new app release -->
+    <entry>
+        <key>ai_model_name</key>
+        <value>gemini-2.0-flash</value>
+    </entry>
+    <!-- Max output tokens -->
+    <entry>
+        <key>ai_max_tokens</key>
+        <value>2048</value>
+    </entry>
+    <!-- System prompt for Aethera -->
+    <entry>
+        <key>ai_system_prompt</key>
+        <value>You are Aethera, a helpful, concise, and friendly AI assistant.</value>
+    </entry>
+    <!-- Temperature (1.0 recommended for Google Search grounding) -->
+    <entry>
+        <key>ai_temperature</key>
+        <value>1.0</value>
+    </entry>
+</defaultsMap>

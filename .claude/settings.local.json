@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew assembleDebug)",
+      "WebSearch",
+      "WebFetch(domain:firebase.google.com)",
+      "WebFetch(domain:firebase.blog)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:developers.generativeai.google)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "WebFetch(domain:issuetracker.google.com)",
+      "WebFetch(domain:stackoverflow.com)",
+      "WebFetch(domain:colab.research.google.com)",
+      "WebFetch(domain:genkit.dev)",
+      "WebFetch(domain:central.sonatype.com)",
+      "WebFetch(domain:mvnrepository.com)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/firebase/quickstart-android/master/config/app/src/main/java/com/google/firebase/quickstart/config/kotlin/ConfigFragment.kt\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/firebase/quickstart-android/master/appcheck/app/src/main/java/com/google/samples/quickstart/appcheck/kotlin/AppCheckFragment.kt\")",
+      "Bash(curl -s \"https://api.github.com/repos/firebase/quickstart-android/contents/config/app/src/main/java/com/google/firebase/quickstart/config\")",
+      "Bash(python3 -c \"import json,sys; [print\\(x[''''name'''']\\) for x in json.load\\(sys.stdin\\)]\")",
+      "Bash(curl -s \"https://api.github.com/repos/firebase/quickstart-android/contents/\")",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(x[''''name'''']\\) for x in data if x[''''type'''']==''''dir'''']\")",
+      "Bash(python3 -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(x[''''name''''], x[''''type'''']\\) for x in data]\")",
+      "Bash(curl -s \"https://api.github.com/repos/firebase/quickstart-android/contents/config/app/src/main/java\")",
+      "Bash(curl -s \"https://api.github.com/repos/firebase/quickstart-android/git/trees/HEAD?recursive=1\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/firebase/quickstart-android/master/config/app/src/main/java/com/google/samples/quickstart/config/kotlin/MainActivity.kt\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/firebase/quickstart-android/master/analytics/app/src/main/java/com/google/firebase/quickstart/analytics/kotlin/MainActivity.kt\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/app-check/android/play-integrity-provider\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/firebase/snippets-android/refs/heads/main/appcheck/app/src/main/java/com/google/firebase/example/appcheck/kotlin/MainActivity.kt\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/app-check/android/debug-provider\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/remote-config/get-started?platform=android\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/analytics/get-started?platform=android\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36\")",
+      "Bash(curl -sv \"https://firebase.google.com/docs/remote-config/get-started?platform=android\" -A \"Mozilla/5.0\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/remote-config/get-started?platform=android\" -A \"Mozilla/5.0\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/remote-config/android/get-started\" -A \"Mozilla/5.0\")",
+      "Bash(curl -s \"https://firebase.google.com/docs/analytics/android/get-started\" -A \"Mozilla/5.0\")"
+    ]
+  }
+}
